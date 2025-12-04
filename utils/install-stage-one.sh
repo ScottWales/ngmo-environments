@@ -142,10 +142,21 @@ export NGMOENVS_ENVDIR="$ENVDIR"
 export NGMOENVS_COMPILER="$NGMOENVS_COMPILER"
 export NGMOENVS_MPI="$NGMOENVS_MPI"
 
-[[ -f "\$NGMOENVS_ENVDIR/spack" ]] || spack env activate "\$NGMOENVS_ENVDIR/spack"
-[[ -f "\$NGMOENVS_ENVDIR/conda" ]] || eval "\$(conda shell.bash activate "\$NGMOENVS_ENVDIR/conda")"
+# If we have bootstrapped, activate the bootstrap
+if [[ -f "$NGMOENVS_BASEDIR/bin/activate" ]]; then
+    source "$NGMOENVS_BASEDIR/bin/activate"
+fi
 
-export SPACK_VIEW="$SPACK_ENV/.spack-env/view/"
+# If this env has a spack environment, activate it
+if [[ -d "\$NGMOENVS_ENVDIR/spack" ]]; then
+    spack env activate "\$NGMOENVS_ENVDIR/spack"
+    export CPATH="\$SPACK_ENV/.spack-env/view/include:\$CPATH"
+fi
+
+# If this env has a conda environment, activate it
+if [[ -d "\$NGMOENVS_ENVDIR/conda" ]]; then
+    eval "\$(conda shell.bash activate "\$NGMOENVS_ENVDIR/conda")"
+fi
 
 if [[ -f "\$NGMOENVS_ENVDIR/etc/env.activate.sh" ]]; then
 	source "\$NGMOENVS_ENVDIR/etc/env.activate.sh"
