@@ -40,8 +40,6 @@ export SPACK_PYTHON="$NGMOENVS_BASEDIR/conda/bin/python"
 source "$NGMOENVS_BASEDIR/spack/share/spack/setup-env.sh"
 
 # Configure Spack
-e spack compiler find --scope site /usr/bin
-e spack external find --scope site --path /usr/bin gcc
 e spack config add --file "$SCRIPT_DIR/spack-packages.yaml"
 
 echo "Default Compiler and MPI:"
@@ -81,3 +79,4 @@ Load micromamba and spack with
 
     source "$NGMOENVS_BASEDIR/bin/activate"
 EOF
+

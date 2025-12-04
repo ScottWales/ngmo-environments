@@ -14,7 +14,7 @@ packages:
             set:
               OMPI_PRTERUN: /apps/prrte/3.0.6/bin/prterun
               # Fix up the combined intel/gcc install
-              OMPI_FCFLAGS: -I/apps/openmpi/5.0.5/include/Intel
+              OMPI_FCFLAGS: -I/apps/openmpi/5.0.5/include -I/apps/openmpi/5.0.5/include/Intel
               OMPI_LDFLAGS: -L/apps/openmpi/5.0.5/lib -L/apps/openmpi/5.0.5/lib/Intel -L/system/lib64 -Wl,-rpath=/apps/openmpi/5.0.5/lib -L/apps/intel-oneapi/compiler/2023.2.0/linux/compiler/lib/intel64_lin -Wl,-rpath=/apps/intel-oneapi/compiler/2023.2.0/linux/compiler/lib/intel64_lin
             append_path:
               # Fix up runtime environment
@@ -26,7 +26,7 @@ packages:
             set:
               OMPI_PRTERUN: /apps/prrte/3.0.6/bin/prterun
               # Fix up the combined intel/gcc install
-              OMPI_FCFLAGS: -I/apps/openmpi/5.0.5/include/Intel
+              OMPI_FCFLAGS: -I/apps/openmpi/5.0.5/include -I/apps/openmpi/5.0.5/include/Intel
               OMPI_LDFLAGS: -L/apps/openmpi/5.0.5/lib -L/apps/openmpi/5.0.5/lib/Intel -L/system/lib64 -Wl,-rpath=/apps/openmpi/5.0.5/lib
             append_path:
               LD_LIBRARY_PATH: /system/lib64
@@ -37,7 +37,7 @@ packages:
             set:
               OMPI_PRTERUN: /apps/prrte/3.0.6/bin/prterun
               # Fix up the combined intel/gcc install
-              OMPI_FCFLAGS: -I/apps/openmpi/5.0.5/include/GNU
+              OMPI_FCFLAGS: -I/apps/openmpi/5.0.5/include -I/apps/openmpi/5.0.5/include/GNU
               OMPI_LDFLAGS: -L/apps/openmpi/5.0.5/lib -L/apps/openmpi/5.0.5/lib/GNU -L/system/lib64 -Wl,-rpath=/apps/openmpi/5.0.5/lib
             append_path:
               LD_LIBRARY_PATH: /system/lib64
@@ -72,3 +72,11 @@ packages:
   apr:
     # Configure script not using valid c99, don't compile with ifx
     require: '%gcc'
+  bison:
+    # Recommended by spack to not use oneapi
+    require: '%gcc'
+  tar:
+    # Recommended by spack to not use oneapi
+    require: '%gcc'
+  fckit:
+    require: '%intel'

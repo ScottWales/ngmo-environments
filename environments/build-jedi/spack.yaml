@@ -1,6 +1,6 @@
 spack:
     specs:
-        - eckit@1.24.4 compression=lz4
+        - eckit@1.32.3 compression=lz4
         - ecmwf-atlas@0.35.0 +fckit +trans +tesselation +fftw
         - fckit@0.11.0
         - ectrans@1.2.0 +fftw
@@ -32,6 +32,9 @@ spack:
         - parallel-netcdf
         - parallelio
         - bufr
+        # - bufr-query # spack 1+
+        # - gsibec # Build error
+        - sp
 
     packages:
         git-lfs:

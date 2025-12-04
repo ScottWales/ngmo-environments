@@ -11,6 +11,10 @@ ENVIRONMENT="none"
 # shellcheck source=site/nci/env.sh
 source "$SITE_DIR/env.sh"
 
+if [[ -d "$SPACK_USER_CACHE_PATH" ]]; then
+    rm -rf "$SPACK_USER_CACHE_PATH"
+fi
+
 # Run the generic bootstrap script
 "$NGMOENVS_DEFS/utils/bootstrap.sh"
 
