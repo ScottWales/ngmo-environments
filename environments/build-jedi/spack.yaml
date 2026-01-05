@@ -23,6 +23,8 @@ spack:
         - nlohmann-json-schema-validator
         - nlohmann-json@3.10
         - py-pybind11
+        - py-numpy
+        - py-netcdf4
         - shumlib
         - udunits
         - zstd
